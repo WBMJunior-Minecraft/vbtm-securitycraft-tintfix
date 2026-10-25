@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="vbtm_sctintfix"
+version="1.0.0"
+displayName="VBTM SecurityCraft Tint Fix"
+authors="WBMJunior"
+description='''
+SecurityCraft 1.10.2.1's reinforced-block colour handlers call level.getBlockEntity(pos) without a null check. Screens
+that render block previews with a null level (Tempad's "New Location" screen) crash the client near reinforced blocks.
+This client-only mixin makes those lookups null-safe. Harmless on a server.
+'''
+displayTest="IGNORE_ALL_VERSION"
+[[mixins]]
+config="vbtm_sctintfix.mixins.json"
+[[dependencies.vbtm_sctintfix]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.vbtm_sctintfix]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.vbtm_sctintfix]]
+modId="securitycraft"
+type="required"
+versionRange="[1.10.2.1,1.10.3)"
+ordering="AFTER"
+side="CLIENT"
